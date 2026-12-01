@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --font-script: "Pinyon Script", "Great Vibes", cursive;
+  --font-vibes: "Great Vibes", "Pinyon Script", cursive;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #FAF8F2;
+  --color-blush: #F4B8D0;
+  --color-blush-soft: #FDEBF3;
+  --color-rose-dusty: #D86FA3;
+  --color-sage: #9BB58E;
+  --color-sage-pastel: #DCE8D5;
+  --color-forest: #2F4F38;
+  --color-olive: #3A3D39;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAF8F2;
+    color: #3A3D39;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Pure CSS lightweight botanical & scrapbook patterns (zero runtime cost) */
+.bg-sage-stripes {
+  background-color: #FAF8F2;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(220, 232, 213, 0.72) 0px,
+    rgba(220, 232, 213, 0.72) 22px,
+    rgba(250, 248, 242, 0.92) 22px,
+    rgba(250, 248, 242, 0.92) 44px
+  );
+}
+
+.bg-sage-gingham {
+  background-color: #FAF8F2;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(155, 181, 142, 0.24) 0px,
+      rgba(155, 181, 142, 0.24) 24px,
+      transparent 24px,
+      transparent 48px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(155, 181, 142, 0.24) 0px,
+      rgba(155, 181, 142, 0.24) 24px,
+      transparent 24px,
+      transparent 48px
+    );
+}
+
+.bg-cream-ruled {
+  background-color: #FAF8F2;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 29px,
+    rgba(155, 181, 142, 0.28) 29px,
+    rgba(155, 181, 142, 0.28) 30px
+  );
+  background-position: 0 12px;
+}
+
+/* Distinctive bottom-right circular notch mask for Bento cards */
+.bento-notch-mask {
+  -webkit-mask-image: radial-gradient(
+    circle 33px at calc(100% - 26px) calc(100% - 26px),
+    transparent 32px,
+    #000 33px
+  );
+  mask-image: radial-gradient(
+    circle 33px at calc(100% - 26px) calc(100% - 26px),
+    transparent 32px,
+    #000 33px
+  );
+}
+
+/* Off-screen rendering optimization without breaking anchor scrolling */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF8F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #D86FA3;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2F4F38;
+}
